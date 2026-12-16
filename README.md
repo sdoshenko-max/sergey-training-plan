@@ -1,5 +1,9 @@
-# Sergey Training Plan
+# Темп
 
-Static three-month gym training plan.
+[Открыть план тренировок Сергея](https://sdoshenko-max.github.io/sergey-training-plan/)
 
-Project notes: see [PROJECT.md](PROJECT.md).
+Пять будних тренировок и суббота по желанию. Нажми на упражнение, чтобы увидеть движение и подсказки. Нажми «Начать тренировку», чтобы отмечать подходы и засекать отдых.
+
+Статическая страница на HTML, CSS и JavaScript. Сборка не требуется. Для проверки данных, схем и таймеров выполни `node checks.cjs`.
+
+[Расписание, техника и устройство сайта](PROJECT.md)

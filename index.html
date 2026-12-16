@@ -2,40 +2,122 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>План тренировок Сергея — 5 дней</title>
-    <meta name="description" content="Пятидневный план на массу: фотографии тренажёров, подходы, повторения и техника. Зал в 12:00, футбол по понедельникам и четвергам в 19:00.">
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="styles.css?v=20261121-gym-photos">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Темп · Тренировки Сергея</title>
+    <meta name="description" content="Силовые тренировки с понедельника по субботу. Упражнения, рабочие подходы, отдых, фото зала и техника движения.">
+    <meta name="theme-color" content="#101010">
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+    <link rel="preload" as="font" href="assets/fonts/onest-cyrillic.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="assets/fonts/onest-latin.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="assets/fonts/oswald-cyrillic.woff2" type="font/woff2" crossorigin>
+    <meta property="og:title" content="Темп · План тренировок Сергея">
+    <meta property="og:description" content="Шесть тренировок. Техника, подходы и таймер отдыха прямо в телефоне.">
+    <meta property="og:image" content="https://sdoshenko-max.github.io/sergey-training-plan/assets/covers/shoulders.webp">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="styles.css?v=dc222ace1f">
   </head>
   <body>
-    <div class="site-shell">
-      <main>
-        <h1>План на 3 месяца</h1>
-        <div class="plan-overview">
-          <p class="plan-schedule">Зал пн–пт в <strong>12:00</strong> · Футбол пн и чт в <strong>19:00</strong></p>
-          <p id="plan-period" class="plan-period"></p>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3" stroke-width="2.3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.6 4.6c0-1.8 1.8-2.6 3.3-1.7l12 7.3a2 2 0 0 1 0 3.6l-12 7.3c-1.5.9-3.3.1-3.3-1.7z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4m8-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.5V12l3.6 2.4"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="8.2"/><path d="M12 13.5 15 10M9.5 2h5M12 2v3.2M18.2 7.4l1.5-1.6"/></symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="i-weight" viewBox="0 0 24 24"><g transform="rotate(-36 12 12)"><rect x="4" y="6" width="3.5" height="12" rx="1.4"/><rect x="16.5" y="6" width="3.5" height="12" rx="1.4"/><path d="M7.5 12h9M1 10v4m22-4v4"/></g></symbol>
+      <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path fill="currentColor" stroke-width=".8" d="m12 8 4 3-1.5 4.5h-5L8 11zM9 3l3 2 3-2M2.4 11 6 9 5 6M5.4 19l4 .1L11 22m2 0 1.6-2.9h4L15 21M19 6l-1 3 3.6 2"/><path d="M12 8V4 M8 11 5 9M16 11l3-2M9.5 15.5 8 20m6.5-4.5L16 20" stroke-width="1.4"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="8" height="8" rx="2.1"/><rect x="13" y="3" width="8" height="8" rx="2.1"/><rect x="3" y="13" width="8" height="8" rx="2.1"/><rect x="13" y="13" width="8" height="8" rx="2.1"/></g></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5.5h13M8 12h13M8 18.5h13M3 5.5h.3M3 12h.3M3 18.5h.3" stroke-width="2.5"/></symbol>
+      <symbol id="i-enlarge" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6.5 6.5M4 20l6.5-6.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3.7"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 4-3.5 3 2L16 10l5 5"/></symbol>
+      <symbol id="i-move" viewBox="0 0 24 24"><path d="m3 18 6-6 3.5 3.5L21 6m-7 0h7v7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.4"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10.5a9 9 0 1 1 2 8"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+      <symbol id="i-next-track" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+    </svg>
+    <a class="skip" href="#exercises">К упражнениям</a>
+    <header class="masthead">
+      <div class="wrap toolbar">
+        <button class="brand" type="button" aria-label="Темп. Вернуться к сегодняшнему дню">
+          <img src="assets/mark.svg" alt="" width="40" height="40"><span>Темп</span>
+        </button>
+        <nav id="days" aria-label="Дни тренировок"></nav>
+        <button class="about" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>О плане
+        </button>
+      </div>
+    </header>
+    <main id="plan">
+      <div id="session"></div>
+      <section class="wrap" id="exercises" aria-labelledby="exercise-heading">
+        <header class="section-top">
+          <h2 id="exercise-heading">Упражнения <span id="exercise-count"></span></h2>
+          <div class="segments layout" role="group" aria-label="Вид упражнений">
+            <button type="button" aria-label="Список" title="Список" data-view="list" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button type="button" aria-label="Карточки" title="Карточки" data-view="cards" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+          </div>
+        </header>
+        <div class="day-progress" hidden>
+          <span id="progress-copy"></span><div class="track"><i></i></div>
+          <button type="button" data-reset>Сбросить</button>
         </div>
-        <details class="plan-rules">
-          <summary>Нагрузка и прогресс</summary>
-          <ul>
-            <li>Указаны рабочие подходы. Перед тренировкой разомнись, перед первым тяжёлым упражнением сделай 2–3 разминочных подхода.</li>
-            <li>Выбирай вес, с которым остаётся 2–3 повтора в запасе при хорошей технике.</li>
-            <li>Достиг верхней границы повторений во всех подходах с тем же запасом — добавь минимальный доступный вес на следующей тренировке.</li>
-            <li>6-я и 12-я недели облегчённые: число подходов в плане уже уменьшено.</li>
-            <li>После четвергового футбола оцени восстановление ног. Если на разминке они заметно слабее или сильно болят мышцы, сократи пятничный объём примерно вдвое и убери румынскую тягу. При острой или суставной боли пропусти болезненное упражнение.</li>
-          </ul>
-        </details>
-        <nav class="week-navigation" aria-label="Переход к неделе">
-          <label for="week-select">Перейти к неделе</label>
-          <select id="week-select"></select>
-        </nav>
-        <section id="plan" class="month-plan" aria-label="План тренировок на 3 месяца"></section>
-        <noscript>Для раскрытия дней и упражнений включи JavaScript в браузере.</noscript>
-      </main>
-    </div>
-
-    <script src="plan-data.js?v=20261121-gym-photos"></script>
-    <script src="app.js?v=20261121-gym-photos"></script>
+        <ol class="exercise-list" id="exercise-list"></ol>
+        <div id="training-note"></div>
+        <div class="rules-block">
+          <button type="button" id="show-rules" class="disclosure" aria-expanded="false" aria-controls="rule-panel">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span id="rule-title">Разминка и рабочий вес</span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
+          </button>
+          <div id="rule-panel" class="fold" aria-hidden="true" inert><div class="fold-in"><div id="rules"></div></div></div>
+        </div>
+      </section>
+      <noscript>Для выбора дня и просмотра упражнений включи JavaScript.</noscript>
+    </main>
+    <p class="sr-only" aria-live="polite" id="announce"></p>
+    <dialog id="about-dialog" class="info-dialog" aria-labelledby="about-title">
+      <header class="sheet-top">
+        <h2 id="about-title">О плане</h2>
+        <button class="round" data-close type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="sheet-scroll">
+        <h3>Набор массы</h3>
+        <p>В будни тренировки в 12:00, в субботу — по желанию. Воскресенье — отдых. Время киевское.</p>
+        <div id="schedule"></div>
+        <h3>Как тренироваться</h3>
+        <div id="about-rules"></div>
+        <p>В пятницу и субботу можно выбрать короткий план до начала тренировки. Чтобы изменить вариант позже, сбрось отметки выбранного дня.</p>
+        <p>Отмечай выполненные подходы в режиме тренировки. Таймер подскажет, когда закончится отдых. Отметки хранятся только в этой вкладке до конца недели.</p>
+      </div>
+    </dialog>
+    <dialog id="reset-dialog" class="info-dialog" aria-labelledby="reset-title">
+      <header class="sheet-top"><h2 id="reset-title">Сбросить подходы?</h2></header>
+      <p id="reset-note"></p>
+      <footer class="sheet-bottom">
+        <button class="secondary" type="button" data-close autofocus>Отмена</button>
+        <button class="primary" type="button" id="clear-sets">Сбросить</button>
+      </footer>
+    </dialog>
+    <dialog id="exercise-dialog" aria-labelledby="item-name">
+      <header class="sheet-top">
+        <div id="item-index"></div>
+        <button type="button" data-close class="round" aria-label="Закрыть тренировку"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div id="position" aria-hidden="true"></div>
+      <div id="exercise-body" class="sheet-scroll"></div>
+      <footer id="work-controls"></footer>
+      <p class="sr-only" aria-live="polite" id="session-announce"></p>
+    </dialog>
+    <script src="plan-data.js?v=ddac4c4cfe"></script>
+    <script src="movement.js?v=ef18321ed0"></script>
+    <script src="session.js?v=dd22a0e18d"></script>
+    <script src="app.js?v=26a44b79d8"></script>
   </body>
 </html>
